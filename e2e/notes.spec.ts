@@ -35,7 +35,10 @@ async function chooseDark(page: Page) {
 
 // ダークを選んだときの、上の帯のテーマのボタンの月のアイコン。React が描き終わるのを待つ印に使う
 function darkThemeIcon(page: Page) {
-  return page.getByRole("banner").getByRole("button", { name: "テーマ" }).locator('[data-theme-icon="dark"]');
+  return page
+    .getByRole("banner")
+    .getByRole("button", { name: "テーマ" })
+    .locator('[data-theme-icon="dark"]');
 }
 
 async function openDrawer(page: Page) {

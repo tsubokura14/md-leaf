@@ -218,7 +218,9 @@ function checkNote(file, source, noteSet, imageSet, problems) {
  * @returns {{ file: string, rule: string }[]} file はコンテンツフォルダからのパス。file の順
  */
 // 教材を置く分類は、順の一覧からテーマを置く分類を除いたもの（一覧を2つだけにして、ずれないようにする）
-const courseCategories = categories.order.filter((name) => !categories.themeCategories.includes(name));
+const courseCategories = categories.order.filter(
+  (name) => !categories.themeCategories.includes(name),
+);
 
 export function checkContent(root) {
   const problems = [];

@@ -383,7 +383,9 @@ test.describe("切り替えたときの Mermaid の図", () => {
 
   test("枠で選ぶと、図の線の色がその場で今の文字の色に変わる", async ({ page }) => {
     await page.goto(GIT_NOTE);
-    await expect(page.locator(".kinari-body .mermaid-figure svg .flowchart-link")).not.toHaveCount(0);
+    await expect(page.locator(".kinari-body .mermaid-figure svg .flowchart-link")).not.toHaveCount(
+      0,
+    );
     const light = await diagramLineAndTextColor(page);
     expect(light.line).toBe(light.text);
 
@@ -402,7 +404,9 @@ test.describe("切り替えたときの Mermaid の図", () => {
     page,
   }) => {
     await page.goto(GIT_NOTE);
-    await expect(page.locator(".kinari-body .mermaid-figure svg .flowchart-link")).not.toHaveCount(0);
+    await expect(page.locator(".kinari-body .mermaid-figure svg .flowchart-link")).not.toHaveCount(
+      0,
+    );
     await waitForHydration(page.locator(".kinari-body"));
     const light = await diagramLineAndTextColor(page);
     expect(light.line).toBe(light.text);

@@ -139,12 +139,7 @@ function TreeList({ tree, current }: NoteTreeProps & { current: Current }) {
       {!tree.hasHome && tree.children.length === 0 ? (
         <li className="px-2 py-2 text-muted">ノートがありません</li>
       ) : null}
-      <Entries
-        entries={tree.children}
-        open={open}
-        toggle={toggle}
-        currentPaths={currentPaths}
-      />
+      <Entries entries={tree.children} open={open} toggle={toggle} currentPaths={currentPaths} />
     </ul>
   );
 }
