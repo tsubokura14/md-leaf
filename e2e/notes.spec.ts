@@ -1,11 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 import { clickWhenHydrated, waitForHydration } from "./hydration";
 import { interceptNavigation, waitForAppShell } from "./navigation";
+import { GIT_NOTE, markPage, notReloaded, PC, waitForDiagram } from "./note-page";
 import { logIn } from "./session";
 import { allowedTestEmail } from "./test-env";
-
-const PC = { width: 1440, height: 900 };
-const GIT_NOTE = "/notes/実践/開発/Git ブランチの運用メモ";
 
 // 上の帯の場所（パンくず）
 function place(page: Page) {
@@ -20,12 +18,6 @@ function drawer(page: Page) {
 // PC で左に常に出す一覧
 function sidebar(page: Page) {
   return page.getByRole("complementary", { name: "ノートの一覧" });
-}
-
-// 本文の Mermaid の図。ブラウザで描くので、撮る前にこれで描き終わるのを待つ（描き終わるまでは元のコードが出ている）
-async function waitForDiagram(page: Page) {
-  await expect(page.locator(".kinari-body .mermaid-figure svg")).toBeVisible();
-  await expect(page.locator(".kinari-body pre[data-mermaid]")).toHaveCount(0);
 }
 
 // ダークを選んであるブラウザにする（キーは src/components/theme.ts の THEME_KEY）
@@ -290,19 +282,6 @@ test.describe("本文のノートへのリンク", () => {
   // 本文（ノートの題と本文の article）の中のリンク。一覧にも同じ名前のリンクがあるので、本文に絞る
   function bodyLink(page: Page, name: string) {
     return page.getByRole("article").getByRole("link", { name });
-  }
-
-  // ページを読み込み直すと消える印を置く。移ったあとに残っていれば、読み込み直さずに移った
-  async function markPage(page: Page) {
-    await page.evaluate(() => {
-      (window as unknown as { __notReloaded?: boolean }).__notReloaded = true;
-    });
-  }
-
-  function notReloaded(page: Page) {
-    return page.evaluate(
-      () => (window as unknown as { __notReloaded?: boolean }).__notReloaded === true,
-    );
   }
 
   // 本文のリンクは React の部品が受けるので、つながる前に押すと、ふつうのページの移動になる

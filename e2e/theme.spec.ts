@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { clickWhenHydrated, waitForHydration } from "./hydration";
+import { GIT_NOTE, markPage, notReloaded, PC, waitForDiagram } from "./note-page";
 import { logIn } from "./session";
 import { allowedTestEmail } from "./test-env";
 
@@ -135,9 +136,6 @@ test.describe("開いたときのライト/ダーク", () => {
   });
 });
 
-const GIT_NOTE = "/notes/実践/開発/Git ブランチの運用メモ";
-const PC = { width: 1440, height: 900 };
-
 type Choice = "system" | "light" | "dark";
 const CHOICE_NAMES = { system: "端末に合わせる", light: "ライト", dark: "ダーク" } as const;
 
@@ -165,25 +163,6 @@ async function expectButtonIcon(page: Page, choice: Choice) {
     if (icon === choice) await expect(locator).toBeVisible();
     else await expect(locator).toBeHidden();
   }
-}
-
-// ページを読み込み直すと消える印を置く。あとで残っていれば、読み込み直していない
-async function markPage(page: Page) {
-  await page.evaluate(() => {
-    (window as unknown as { __notReloaded?: boolean }).__notReloaded = true;
-  });
-}
-
-function notReloaded(page: Page) {
-  return page.evaluate(
-    () => (window as unknown as { __notReloaded?: boolean }).__notReloaded === true,
-  );
-}
-
-// 本文の Mermaid の図。ブラウザで描くので、撮る前にこれで描き終わるのを待つ
-async function waitForDiagram(page: Page) {
-  await expect(page.locator(".kinari-body .mermaid-figure svg")).toBeVisible();
-  await expect(page.locator(".kinari-body pre[data-mermaid]")).toHaveCount(0);
 }
 
 test.describe("ログインの画面のライト/ダーク", () => {
