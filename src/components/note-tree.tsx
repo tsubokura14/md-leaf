@@ -4,7 +4,7 @@ import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { ChevronIcon, HomeIcon } from "@/components/icons";
-import { NOTE_PREFIX, noteHref } from "@/lib/note-url";
+import { NOTE_PREFIX, noteHref, toNotePath } from "@/lib/note-url";
 import type { NoteTree as NoteTreeData, NoteTreeEntry, NoteTreeFolder } from "@/lib/notes";
 
 // 今のページ（場所・一覧の強調・開いておくフォルダ）は、ページから渡さず、一覧の木と usePathname から決める。
@@ -12,21 +12,13 @@ import type { NoteTree as NoteTreeData, NoteTreeEntry, NoteTreeFolder } from "@/
 // 木にない URL（見つからないノート）は、場所を空にし、何も強調しない。
 // usePathname は、ビルドのときに分からない URL では止まるので、使う部品は Suspense に入れる
 
-function decodeSegment(segment: string): string {
-  try {
-    return decodeURIComponent(segment);
-  } catch {
-    return segment;
-  }
-}
-
 type Current = { home: true } | { home: false; trail: NoteTreeEntry[] } | null;
 
 /** 今の URL が、木のどこに当たるか。trail は一番上からのフォルダと、最後にノート */
 function findCurrent(tree: NoteTreeData, pathname: string): Current {
   if (pathname === "/") return { home: true };
   if (!pathname.startsWith(NOTE_PREFIX)) return null;
-  const path = pathname.slice(NOTE_PREFIX.length).split("/").map(decodeSegment).join("/");
+  const path = toNotePath(pathname.slice(NOTE_PREFIX.length).split("/"));
   const trail: NoteTreeEntry[] = [];
   let entries: NoteTreeEntry[] = tree.children;
   for (;;) {

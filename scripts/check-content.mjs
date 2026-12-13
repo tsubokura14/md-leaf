@@ -161,7 +161,7 @@ function decodeSegment(segment) {
 }
 
 // リンク・画像の先の決め方は、アプリの src/lib/note-links.ts（resolveNoteLink）・
-// src/lib/note-images.ts（resolveImageSrc）と同じにする。.mjs から .ts を読めないので書き写しており、
+// src/lib/note-images.ts（resolveImageSrc）・src/lib/relative-path.ts と同じにする。.mjs から .ts を読めないので書き写しており、
 // アプリの決め方を変えたらここも合わせる（ずれると、アプリでは切れていないリンクを検査が止める、またはその逆になる）。
 // mdast の url は符号化される前の形だが、部分ごとに decode すればアプリ（hast の符号化された href を decode）と同じパスになる
 // 対象でなければ undefined、コンテンツフォルダの外なら null を返す
