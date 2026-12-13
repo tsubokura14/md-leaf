@@ -2,6 +2,7 @@ import { EmptyState } from "@/components/empty-state";
 import { FolderIcon } from "@/components/icons";
 import { NoteBody } from "@/components/note-body";
 import { NoteTree } from "@/components/note-tree";
+import { PageFrame } from "@/components/page-frame";
 import { getHome, getNoteTree } from "./data";
 
 export default async function Home() {
@@ -20,12 +21,7 @@ export default async function Home() {
   }
 
   return (
-    <div
-      className="
-        px-4 pt-6 pb-12
-        lg:px-10 lg:pt-10
-      "
-    >
+    <PageFrame>
       <div className="mx-auto max-w-prose">
         <h1 className="font-body text-2xl leading-tight font-bold">ノート</h1>
         {/* PC では一覧が左に常にあるので、案内だけを出す */}
@@ -55,6 +51,6 @@ export default async function Home() {
           <NoteTree tree={tree} />
         </nav>
       </div>
-    </div>
+    </PageFrame>
   );
 }

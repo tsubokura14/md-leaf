@@ -1,5 +1,5 @@
-import { posix } from "node:path";
-import { decodeSegment, NOTE_PREFIX, noteHref } from "./note-url";
+import { NOTE_PREFIX, noteHref } from "./note-url";
+import { resolveRelativePath } from "./relative-path";
 
 export type ResolvedNoteLink = {
   /** リンク先のノートのパス（コンテンツフォルダから、.md を除く）。コンテンツフォルダの外を指すときは undefined */
@@ -10,7 +10,6 @@ export type ResolvedNoteLink = {
 
 const NOTE_EXTENSION = ".md";
 const HOME_PATH = "index";
-const schemePattern = /^[a-z][a-z\d+.-]*:/i;
 
 /**
  * ノートの中のリンクの href（hast にしたあとの、符号化された形）から、リンク先のノートを決める。
@@ -24,14 +23,11 @@ const schemePattern = /^[a-z][a-z\d+.-]*:/i;
  *   「ノートが見つかりません」になる
  */
 export function resolveNoteLink(href: string, fromPath: string): ResolvedNoteLink | undefined {
-  if (schemePattern.test(href) || href.startsWith("/") || href.startsWith("#")) return undefined;
-  const rawPath = href.split(/[#?]/, 1)[0] ?? "";
-  const decoded = rawPath.split("/").map(decodeSegment).join("/");
-  if (!decoded.endsWith(NOTE_EXTENSION)) return undefined;
+  const target = resolveRelativePath(href, fromPath);
+  if (!target?.decoded.endsWith(NOTE_EXTENSION)) return undefined;
 
-  const joined = posix.join(posix.dirname(fromPath), decoded);
-  const path = joined.slice(0, -NOTE_EXTENSION.length);
-  if (joined.startsWith("../")) {
+  const path = target.path.slice(0, -NOTE_EXTENSION.length);
+  if (target.outside) {
     return { path: undefined, href: `${NOTE_PREFIX}${encodeURIComponent(path)}` };
   }
   return { path, href: path === HOME_PATH ? "/" : noteHref(path) };

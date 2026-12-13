@@ -3,6 +3,7 @@
 import { Banner } from "@/components/banner";
 import { Button } from "@/components/button";
 import { AlertIcon } from "@/components/icons";
+import { PageFrame } from "@/components/page-frame";
 
 type LoadErrorProps = {
   title: string;
@@ -13,12 +14,7 @@ type LoadErrorProps = {
 /** 読み込めなかったときの、本文の上の danger の帯（docs/ui.md の「状態の見せ方」） */
 export function LoadError({ title, retry }: LoadErrorProps) {
   return (
-    <div
-      className="
-        px-4 pt-6 pb-12
-        lg:px-10 lg:pt-10
-      "
-    >
+    <PageFrame>
       <div className="mx-auto max-w-prose">
         <Banner
           tone="danger"
@@ -29,6 +25,6 @@ export function LoadError({ title, retry }: LoadErrorProps) {
           通信が切れている可能性があります。
         </Banner>
       </div>
-    </div>
+    </PageFrame>
   );
 }

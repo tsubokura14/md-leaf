@@ -1,10 +1,9 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { clickWhenHydrated, waitForHydration } from "./hydration";
+import { GIT_NOTE, markPage, notReloaded, PC, waitForDiagram } from "./note-page";
 import { logIn } from "./session";
 import { allowedTestEmail } from "./test-env";
 
-const PC = { width: 1440, height: 900 };
-const GIT_NOTE = "/notes/実践/開発/Git ブランチの運用メモ";
 const RELEASE_NOTE = "/notes/実践/開発/リリースの手順";
 // 上の帯の高さ（h-14）
 const TOP_BAR_HEIGHT = 56;
@@ -40,25 +39,6 @@ async function expectJustBelowTopBar(heading: Locator) {
     .toBeGreaterThanOrEqual(TOP_BAR_HEIGHT);
   const box = await heading.boundingBox();
   expect(box && box.y).toBeLessThanOrEqual(TOP_BAR_HEIGHT + 24);
-}
-
-// ページを読み込み直すと消える印を置く。あとで残っていれば、読み込み直していない
-async function markPage(page: Page) {
-  await page.evaluate(() => {
-    (window as unknown as { __notReloaded?: boolean }).__notReloaded = true;
-  });
-}
-
-function notReloaded(page: Page) {
-  return page.evaluate(
-    () => (window as unknown as { __notReloaded?: boolean }).__notReloaded === true,
-  );
-}
-
-// 本文の Mermaid の図。ブラウザで描くので、撮る前にこれで描き終わるのを待つ
-async function waitForDiagram(page: Page) {
-  await expect(page.locator(".kinari-body .mermaid-figure svg")).toBeVisible();
-  await expect(page.locator(".kinari-body pre[data-mermaid]")).toHaveCount(0);
 }
 
 test.beforeEach(async ({ context, baseURL }) => {

@@ -28,8 +28,5 @@ export function isAllowedGoogleProfile(
   profile: { email?: string | null; email_verified?: boolean | null },
   allowedEmails: string | undefined = process.env.ALLOWED_EMAILS,
 ): boolean {
-  return (
-    profile.email_verified === true &&
-    isAllowedEmail(profile.email, allowedEmails)
-  );
+  return profile.email_verified === true && isAllowedEmail(profile.email, allowedEmails);
 }

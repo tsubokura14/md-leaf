@@ -56,7 +56,9 @@ test.describe("ホーム画面に追加するための情報", () => {
     await page.goto("/login");
     const hrefs = await page
       .locator('head link[rel="icon"]')
-      .evaluateAll((links) => links.map((link) => new URL((link as HTMLLinkElement).href).pathname));
+      .evaluateAll((links) =>
+        links.map((link) => new URL((link as HTMLLinkElement).href).pathname),
+      );
     expect(hrefs).toContain("/icon/32");
     expect(hrefs).not.toContain("/favicon.ico");
   });

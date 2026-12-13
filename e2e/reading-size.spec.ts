@@ -1,12 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
 import { clickWhenHydrated } from "./hydration";
 import { interceptNavigation, waitForAppShell } from "./navigation";
+import { GIT_NOTE, markPage, notReloaded, PC, waitForDiagram } from "./note-page";
 import { logIn } from "./session";
 import { allowedTestEmail } from "./test-env";
 
 // src/components/reading-size.ts の READING_SIZE_KEY と同じ。テストはアプリのコードを読み込まないので、ここにも書く
 const READING_SIZE_KEY = "md-leaf-reading-size";
-const GIT_NOTE = "/notes/実践/開発/Git ブランチの運用メモ";
 
 /** ページのスクリプトより前に、ブラウザに選んだ大きさを保存しておく */
 async function saveReadingSize(page: Page, size: string) {
@@ -66,8 +66,6 @@ test.describe("開いたときの本文の文字の大きさ", () => {
   });
 });
 
-const PC = { width: 1440, height: 900 };
-
 function sizeButton(page: Page) {
   return page.getByRole("banner").getByRole("button", { name: "文字の大きさ" });
 }
@@ -83,25 +81,6 @@ function choice(page: Page, name: "14px" | "16px") {
 async function openSizeMenu(page: Page) {
   await clickWhenHydrated(sizeButton(page));
   await expect(sizeChoices(page)).toBeVisible();
-}
-
-// ページを読み込み直すと消える印を置く。あとで残っていれば、読み込み直していない
-async function markPage(page: Page) {
-  await page.evaluate(() => {
-    (window as unknown as { __notReloaded?: boolean }).__notReloaded = true;
-  });
-}
-
-function notReloaded(page: Page) {
-  return page.evaluate(
-    () => (window as unknown as { __notReloaded?: boolean }).__notReloaded === true,
-  );
-}
-
-// 本文の Mermaid の図。ブラウザで描くので、撮る前にこれで描き終わるのを待つ
-async function waitForDiagram(page: Page) {
-  await expect(page.locator(".kinari-body .mermaid-figure svg")).toBeVisible();
-  await expect(page.locator(".kinari-body pre[data-mermaid]")).toHaveCount(0);
 }
 
 test.describe("上の帯の「Aa」を出す画面", () => {
