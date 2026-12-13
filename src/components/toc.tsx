@@ -10,6 +10,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import { IconButton } from "@/components/icon-button";
 import { TocIcon } from "@/components/icons";
 import type { Heading } from "@/lib/markdown";
 import "./toc.css";
@@ -52,20 +53,14 @@ export function TocButton() {
           toc:block
         "
       >
-        <button
+        <IconButton
           ref={button}
-          type="button"
           aria-label="目次を開く"
           aria-expanded={open}
           onClick={() => setOpen(true)}
-          className="
-            flex size-10 items-center justify-center rounded-md text-muted
-            transition-colors
-            hover:bg-surface
-          "
         >
           <TocIcon className="size-6" />
-        </button>
+        </IconButton>
       </div>
     </div>
   );

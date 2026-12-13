@@ -2,6 +2,7 @@ import "kinari-md/body.css";
 import "./note-body.css";
 import type { Heading } from "@/lib/markdown";
 import { NoteBodyContent } from "./note-body-content";
+import { PageFrame } from "./page-frame";
 import { NoteToc } from "./toc";
 
 type NoteBodyProps = {
@@ -16,13 +17,7 @@ type NoteBodyProps = {
 export function NoteBody({ title, html, headings }: NoteBodyProps) {
   return (
     // data-note は、目次が押された見出しを探す範囲（src/components/toc.tsx）
-    <div
-      data-note=""
-      className="
-        px-4 pt-6 pb-12
-        lg:px-10 lg:pt-10
-      "
-    >
+    <PageFrame data-note="">
       {/* 広い PC では、本文と右の目次を横に並べ、2つを合わせた幅で中央に寄せる */}
       <div
         className="
@@ -43,6 +38,6 @@ export function NoteBody({ title, html, headings }: NoteBodyProps) {
         </article>
         <NoteToc headings={headings} />
       </div>
-    </div>
+    </PageFrame>
   );
 }

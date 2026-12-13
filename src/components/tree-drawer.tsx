@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AppMark } from "@/components/app-mark";
+import { IconButton } from "@/components/icon-button";
 import { CloseIcon, MenuIcon } from "@/components/icons";
 import { NoteTree } from "@/components/note-tree";
 import type { NoteTree as NoteTreeData } from "@/lib/notes";
@@ -38,20 +39,14 @@ export function TreeDrawer({ tree, footer }: TreeDrawerProps) {
 
   return (
     <div className="lg:hidden">
-      <button
+      <IconButton
         ref={openButton}
-        type="button"
         aria-label="ノートの一覧を開く"
         aria-expanded={open}
         onClick={() => setOpen(true)}
-        className="
-          flex size-10 items-center justify-center rounded-md text-muted
-          transition-colors
-          hover:bg-surface
-        "
       >
         <MenuIcon className="size-6" />
-      </button>
+      </IconButton>
       {/* 閉じているあいだも消さずに隠しておき、開くときに左から滑らせる */}
       <div
         className={`
@@ -84,19 +79,9 @@ export function TreeDrawer({ tree, footer }: TreeDrawerProps) {
             "
           >
             <AppMark />
-            <button
-              ref={closeButton}
-              type="button"
-              aria-label="ノートの一覧を閉じる"
-              onClick={close}
-              className="
-                flex size-10 items-center justify-center rounded-md text-muted
-                transition-colors
-                hover:bg-surface
-              "
-            >
+            <IconButton ref={closeButton} aria-label="ノートの一覧を閉じる" onClick={close}>
               <CloseIcon className="size-6" />
-            </button>
+            </IconButton>
           </div>
           <div className="flex-1 overflow-y-auto">
             {/* 押したときではなく、ページが切り替わってから閉じる。押してすぐ閉じると、待つ間の行の印（PendingDot）が見えないため。
